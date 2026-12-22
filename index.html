@@ -1,0 +1,1174 @@
+<!DOCTYPE html>
+<html lang="id" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content" />
+  <meta name="color-scheme" content="dark" />
+  <meta name="theme-color" content="#121212" />
+
+  <title>Our Story — Playlist Spesial Untukmu</title>
+  <meta name="description" content="Sebuah playlist kecil berisi ucapan, kenangan, dan voucher kencan spesial yang dibuat khusus untuk kamu." />
+
+  <!-- Open Graph / WhatsApp Link Preview -->
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="id_ID" />
+  <meta property="og:site_name" content="Our Story" />
+  <meta property="og:url" content="https://parulmuh10-wq.github.io/our-story/" />
+  <meta property="og:title" content="Our Story — Playlist Spesial Untukmu" />
+  <meta property="og:description" content="Putar 4 track pesan kecil, klaim voucher kencan, dan lihat rangkuman cerita kita di sini." />
+  <meta property="og:image" content="https://parulmuh10-wq.github.io/our-story/assets/images/og-preview.jpg" />
+  <meta property="og:image:type" content="image/jpeg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Sampul playlist spesial Our Story" />
+
+  <!-- Twitter / X Preview -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Our Story — Playlist Spesial Untukmu" />
+  <meta name="twitter:description" content="Putar 4 track pesan kecil, klaim voucher kencan, dan lihat rangkuman cerita kita di sini." />
+  <meta name="twitter:image" content="https://parulmuh10-wq.github.io/our-story/assets/images/og-preview.jpg" />
+
+  <!-- Google Fonts: Plus Jakarta Sans (400–800) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- Tailwind CSS (CDN) -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      future: {
+        hoverOnlyWhenSupported: true,
+      },
+      theme: {
+        extend: {
+          colors: {
+            sp: {
+              bg: "#121212",
+              card: "#181818",
+              hover: "#242424",
+              elevated: "#282828",
+              green: "#1DB954",
+              greenBright: "#1ED760",
+              text: "#FFFFFF",
+              muted: "#B3B3B3",
+              subtle: "#7A7A7A",
+            },
+          },
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', "system-ui", "-apple-system", "sans-serif"],
+          },
+        },
+      },
+    };
+  </script>
+
+  <!-- Custom Styles -->
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body class="bg-[#080808] text-sp-text font-sans antialiased selection:bg-sp-green/30 selection:text-white">
+  <!-- App Shell: Full width on mobile (360–430px), centered max-w-md on desktop -->
+  <div id="appShell" class="app-shell relative mx-auto w-full max-w-md bg-sp-bg shadow-[0_0_80px_rgba(0,0,0,0.85)]">
+    <!-- Dynamic Ambient Gradient Backdrop -->
+    <div id="ambientBg" class="ambient-bg pointer-events-none fixed top-0 left-1/2 -translate-x-1/2 w-full max-w-md h-[100dvh] z-0" aria-hidden="true"></div>
+
+    <!-- Main Scroll Area -->
+    <main id="mainContent" class="relative z-10 min-h-[100dvh] px-5 pt-[max(1rem,env(safe-area-inset-top))] main-scroll-pad">
+
+      <!-- ===================================== -->
+      <!-- TAB 1: DIPUTAR (NOW PLAYING)          -->
+      <!-- ===================================== -->
+      <section id="tab-playing" class="tab-panel is-active" role="tabpanel" aria-labelledby="nav-playing">
+        <!-- Header Kecil -->
+        <header class="flex items-center justify-between gap-3 py-2 mb-4">
+          <button
+            id="btnHeaderPlaylist"
+            type="button"
+            class="pressable flex items-center justify-center w-9 h-9 rounded-full text-white/80 hover-surface shrink-0"
+            aria-label="Buka daftar playlist"
+            title="Lihat Playlist"
+          >
+            <i data-lucide="chevron-down" class="w-5 h-5"></i>
+          </button>
+
+          <div class="text-center min-w-0 flex-1">
+            <p class="text-[10px] font-bold uppercase tracking-[0.16em] text-white/65 truncate">
+              Playing From Playlist
+            </p>
+            <p id="npHeaderSubtitle" class="text-xs font-bold text-white truncate">
+              Untuk [NAMA_PACAR]
+            </p>
+          </div>
+
+          <button
+            id="btnOpenEditModal"
+            type="button"
+            class="pressable shrink-0 inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-black/25 px-3 py-1.5 text-[11px] font-semibold text-white/90 hover-surface"
+            aria-label="Edit nama, ucapan, dan foto"
+          >
+            <i data-lucide="pencil" class="w-3 h-3"></i>
+            <span>Edit</span>
+          </button>
+        </header>
+
+        <!-- Album Cover 1:1 -->
+        <div class="mt-2 mb-6">
+          <div id="coverFrame" class="cover-frame relative mx-auto aspect-square w-full max-w-[332px] overflow-hidden rounded-2xl bg-sp-card shadow-[0_24px_56px_rgba(0,0,0,0.62)] ring-1 ring-white/10">
+            <!-- CSS Fallback if image missing -->
+            <div id="npCoverFallback" class="cover-fallback absolute inset-0 flex flex-col items-center justify-center p-6 text-center">
+              <div class="w-16 h-16 rounded-full bg-black/25 border border-white/15 flex items-center justify-center mb-3 backdrop-blur-sm">
+                <i data-lucide="music" class="w-8 h-8 text-white/90"></i>
+              </div>
+              <span id="npCoverFallbackTitle" class="text-sm font-bold text-white/90 line-clamp-2"></span>
+            </div>
+
+            <img
+              id="npCoverImg"
+              src="assets/images/track-1.jpg"
+              alt="Sampul track"
+              class="relative z-10 h-full w-full object-cover transition-opacity duration-300"
+              loading="eager"
+              decoding="async"
+            />
+
+            <!-- Subtle bottom vignette for badge legibility -->
+            <div class="pointer-events-none absolute inset-x-0 bottom-0 z-20 h-20 bg-gradient-to-t from-black/55 to-transparent"></div>
+
+            <!-- Equalizer Pill Indicator -->
+            <div
+              id="npEqualizerBadge"
+              class="equalizer-badge absolute bottom-3 right-3 z-30 inline-flex items-center gap-2 rounded-full bg-black/60 px-3 py-1.5 backdrop-blur-md border border-white/10"
+              aria-live="polite"
+            >
+              <div class="eq-bars" aria-hidden="true">
+                <span class="eq-bar"></span>
+                <span class="eq-bar"></span>
+                <span class="eq-bar"></span>
+                <span class="eq-bar"></span>
+              </div>
+              <span id="npEqLabel" class="text-[10px] font-bold tracking-wide text-white/90">Siap diputar</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Track Title, Subtitle & Like Button -->
+        <div class="flex items-center justify-between gap-3 mb-5">
+          <div class="min-w-0 flex-1">
+            <div class="flex items-center gap-2">
+              <h1 id="npTrackTitle" class="text-[21px] font-extrabold leading-snug tracking-tight text-white break-words">
+                Ucapan Utama
+              </h1>
+            </div>
+            <p id="npTrackSubtitle" class="mt-1 text-[13px] font-medium text-sp-muted truncate">
+              Dari [NAMA_KAMU] • Untuk [NAMA_PACAR]
+            </p>
+          </div>
+
+          <button
+            id="btnLikeTrack"
+            type="button"
+            class="like-btn pressable flex h-11 w-11 shrink-0 items-center justify-center rounded-full text-sp-muted hover-surface"
+            aria-label="Sukai lagu ini"
+            aria-pressed="false"
+          >
+            <i data-lucide="heart" class="w-6 h-6 like-icon"></i>
+          </button>
+        </div>
+
+        <!-- Progress Slider & Time -->
+        <div class="mb-5">
+          <div class="relative flex items-center h-6">
+            <input
+              id="progressSlider"
+              type="range"
+              min="0"
+              max="48"
+              step="0.1"
+              value="0"
+              class="sp-slider w-full"
+              aria-label="Posisi putar lagu"
+            />
+          </div>
+          <div class="mt-0.5 flex items-center justify-between gap-2 text-[11px] font-medium text-sp-muted tabular-nums">
+            <span id="timeCurrent" class="shrink-0">0:00</span>
+            <button
+              id="audioSourcePill"
+              type="button"
+              class="pressable text-[10px] font-semibold tracking-wide text-white/60 truncate max-w-[60%] hover-surface rounded-full px-2 py-0.5"
+              title="Ketuk untuk ganti musik latar"
+            >Lo-fi Synth</button>
+            <span id="timeDuration" class="shrink-0">0:48</span>
+          </div>
+        </div>
+
+        <!-- Player Controls -->
+        <div class="flex items-center justify-between mb-6">
+          <button
+            id="btnShuffle"
+            type="button"
+            class="control-btn pressable relative flex h-11 w-11 items-center justify-center rounded-full text-sp-muted hover-surface"
+            aria-label="Acak urutan lagu"
+            aria-pressed="false"
+          >
+            <i data-lucide="shuffle" class="w-[20px] h-[20px]"></i>
+            <span class="active-dot" aria-hidden="true"></span>
+          </button>
+
+          <button
+            id="btnPrev"
+            type="button"
+            class="pressable flex h-12 w-12 items-center justify-center rounded-full text-white hover-surface"
+            aria-label="Lagu sebelumnya"
+          >
+            <i data-lucide="skip-back" class="w-7 h-7 fill-current"></i>
+          </button>
+
+          <button
+            id="btnPlayPause"
+            type="button"
+            class="play-btn pressable flex h-16 w-16 items-center justify-center rounded-full bg-white text-black shadow-[0_8px_24px_rgba(0,0,0,0.45)]"
+            aria-label="Putar lagu"
+          >
+            <i id="playPauseIcon" data-lucide="play" class="w-7 h-7 fill-current translate-x-[1px]"></i>
+          </button>
+
+          <button
+            id="btnNext"
+            type="button"
+            class="pressable flex h-12 w-12 items-center justify-center rounded-full text-white hover-surface"
+            aria-label="Lagu berikutnya"
+          >
+            <i data-lucide="skip-forward" class="w-7 h-7 fill-current"></i>
+          </button>
+
+          <button
+            id="btnRepeat"
+            type="button"
+            class="control-btn pressable relative flex h-11 w-11 items-center justify-center rounded-full text-sp-muted hover-surface"
+            aria-label="Mode ulangi: mati"
+          >
+            <i id="repeatIcon" data-lucide="repeat" class="w-[20px] h-[20px]"></i>
+            <span class="active-dot" aria-hidden="true"></span>
+          </button>
+        </div>
+
+        <!-- Subtle Track Chip Meta + Music & Mute Buttons -->
+        <div class="flex items-center justify-between gap-2 mb-5">
+          <div class="inline-flex items-center gap-2 rounded-full bg-white/10 px-3 py-1.5 backdrop-blur-sm min-w-0 flex-1">
+            <i data-lucide="disc-3" class="w-3.5 h-3.5 text-sp-greenBright shrink-0"></i>
+            <span id="npTrackCounter" class="text-[11px] font-semibold text-white/85 truncate">Track 1 dari 4 • Anniversary</span>
+          </div>
+
+          <div class="flex items-center gap-1.5 shrink-0">
+            <button
+              id="btnOpenMusicModal"
+              type="button"
+              class="pressable inline-flex items-center gap-1.5 rounded-full bg-white/10 px-3 py-1.5 text-[11px] font-semibold text-white/90 border border-white/10 hover-surface"
+              aria-label="Atur musik latar"
+            >
+              <i data-lucide="music" class="w-3.5 h-3.5 text-sp-greenBright"></i>
+              <span>Musik</span>
+            </button>
+
+            <button
+              id="btnMute"
+              type="button"
+              class="pressable flex h-8 w-8 items-center justify-center rounded-full bg-white/10 text-white/85 hover-surface"
+              aria-label="Bisukan suara"
+              aria-pressed="false"
+              title="Suara"
+            >
+              <i id="muteIcon" data-lucide="volume-2" class="w-3.5 h-3.5"></i>
+              <span id="muteLabel" class="sr-only">Suara</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Kartu Lirik / Surat Untukmu -->
+        <section id="lyricsCard" class="lyrics-card rounded-2xl p-5 shadow-[0_14px_38px_rgba(0,0,0,0.42)]">
+          <div class="flex items-center justify-between gap-3 mb-4">
+            <div class="min-w-0">
+              <p class="text-[11px] font-bold uppercase tracking-[0.14em] text-white/75">
+                Lirik / Surat Untukmu
+              </p>
+              <p class="text-[11px] font-medium text-white/60 mt-0.5">
+                Ketuk baris mana pun untuk loncat
+              </p>
+            </div>
+            <button
+              id="btnExpandLyrics"
+              type="button"
+              class="pressable shrink-0 inline-flex items-center gap-1.5 rounded-full bg-black/30 px-3.5 py-2 text-xs font-bold text-white border border-white/15 hover-surface"
+            >
+              <i data-lucide="maximize-2" class="w-3.5 h-3.5"></i>
+              <span>Perluas</span>
+            </button>
+          </div>
+
+          <div id="lyricsLines" class="space-y-2.5 lyrics-selectable" role="list" aria-label="Baris pesan sinkron">
+            <!-- Rendered by JS -->
+          </div>
+        </section>
+      </section>
+
+      <!-- ===================================== -->
+      <!-- TAB 2: PLAYLIST                       -->
+      <!-- ===================================== -->
+      <section id="tab-playlist" class="tab-panel" role="tabpanel" aria-labelledby="nav-playlist" hidden>
+        <!-- Playlist Header -->
+        <div class="pt-3 pb-5">
+          <div class="flex flex-col items-center text-center">
+            <div class="relative h-52 w-52 overflow-hidden rounded-xl bg-sp-card shadow-[0_22px_50px_rgba(0,0,0,0.6)] ring-1 ring-white/10">
+              <div class="cover-fallback absolute inset-0 flex flex-col items-center justify-center p-4" style="background: linear-gradient(145deg, #1b5e43, #121212);">
+                <i data-lucide="list-music" class="w-10 h-10 text-white/85 mb-2"></i>
+                <span class="text-xs font-bold text-white/90">Our Story</span>
+              </div>
+              <img
+                id="plCoverImg"
+                src="assets/images/playlist-cover.jpg"
+                alt="Sampul Playlist Our Story"
+                class="relative z-10 h-full w-full object-cover"
+              />
+            </div>
+
+            <div class="mt-5 w-full text-left">
+              <p id="plMomentBadge" class="text-[11px] font-bold uppercase tracking-[0.15em] text-sp-greenBright">
+                Playlist Spesial • Anniversary
+              </p>
+              <h1 id="plTitle" class="mt-1 text-[28px] font-extrabold leading-tight tracking-tight text-white">
+                Our Story
+              </h1>
+              <p id="plSubtitle" class="mt-1.5 text-sm font-medium text-sp-muted">
+                Dibuat spesial untuk [NAMA_PACAR]
+              </p>
+              <p id="plDescription" class="mt-1 text-xs leading-relaxed text-white/60">
+                Kumpulan pesan kecil dan kenangan yang kutulis khusus buat kamu.
+              </p>
+            </div>
+          </div>
+
+          <!-- Meta & Play Action Row -->
+          <div class="mt-5 flex items-center justify-between gap-3">
+            <div class="flex items-center gap-2 min-w-0">
+              <span class="inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-sp-green text-black font-extrabold text-[11px]">
+                <i data-lucide="heart" class="w-3.5 h-3.5 fill-current"></i>
+              </span>
+              <span id="plMetaText" class="text-xs font-semibold text-sp-muted truncate">
+                4 track • ~3 menit
+              </span>
+            </div>
+
+            <div class="flex items-center gap-3 shrink-0">
+              <button
+                id="btnPlShuffle"
+                type="button"
+                class="pressable flex h-10 w-10 items-center justify-center rounded-full text-sp-muted hover-surface"
+                aria-label="Acak dan putar playlist"
+                title="Putar acak"
+              >
+                <i data-lucide="shuffle" class="w-5 h-5"></i>
+              </button>
+              <button
+                id="btnPlPlayAll"
+                type="button"
+                class="pl-play-btn pressable flex h-[52px] w-[52px] items-center justify-center rounded-full bg-sp-green text-black shadow-[0_10px_28px_rgba(29,185,84,0.35)]"
+                aria-label="Putar playlist Our Story"
+              >
+                <i id="plPlayAllIcon" data-lucide="play" class="w-6 h-6 fill-current translate-x-[1px]"></i>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Track List (4 Tracks) -->
+        <div class="mb-8">
+          <div class="flex items-center justify-between mb-3">
+            <h2 class="text-sm font-bold tracking-tight text-white">Daftar Track Pesan</h2>
+            <span class="text-[11px] font-medium text-sp-muted">Ketuk untuk memutar</span>
+          </div>
+          <div id="trackList" class="space-y-1.5" role="list">
+            <!-- Rendered by JS -->
+          </div>
+        </div>
+
+        <!-- Bonus Track: Voucher Kencan -->
+        <section class="pb-4" aria-labelledby="voucherSectionTitle">
+          <div class="flex items-end justify-between gap-2 mb-3.5">
+            <div>
+              <p class="text-[10px] font-bold uppercase tracking-[0.16em] text-sp-greenBright">
+                Bonus Track
+              </p>
+              <h2 id="voucherSectionTitle" class="text-lg font-extrabold tracking-tight text-white">
+                Voucher Kencan
+              </h2>
+            </div>
+            <span id="voucherCountBadge" class="rounded-full bg-sp-card px-2.5 py-1 text-[11px] font-semibold text-sp-muted border border-white/10 tabular-nums shrink-0">
+              0/3 diklaim
+            </span>
+          </div>
+
+          <div id="voucherList" class="space-y-3">
+            <!-- Rendered by JS -->
+          </div>
+        </section>
+      </section>
+
+      <!-- ===================================== -->
+      <!-- TAB 3: WRAPPED                        -->
+      <!-- ===================================== -->
+      <section id="tab-wrapped" class="tab-panel" role="tabpanel" aria-labelledby="nav-wrapped" hidden>
+        <div class="pt-3 pb-4">
+          <header class="mb-4">
+            <p class="text-[11px] font-bold uppercase tracking-[0.16em] text-sp-greenBright">
+              Rangkuman Spesial
+            </p>
+            <h1 id="wrappedPageTitle" class="mt-0.5 text-[26px] font-extrabold tracking-tight text-white">
+              Your Story Wrapped
+            </h1>
+          </header>
+
+          <!-- Main Wrapped Card -->
+          <article class="wrapped-hero relative overflow-hidden rounded-3xl p-5 shadow-[0_20px_50px_rgba(0,0,0,0.55)] ring-1 ring-white/15 mb-4">
+            <!-- Decorative ambient geometry -->
+            <div class="wrapped-orb wrapped-orb-1" aria-hidden="true"></div>
+            <div class="wrapped-orb wrapped-orb-2" aria-hidden="true"></div>
+
+            <div class="relative z-10">
+              <div class="flex items-center justify-between gap-2 mb-5">
+                <span id="wrappedBadge" class="inline-flex items-center gap-1.5 rounded-full bg-black/45 px-3 py-1 text-[10px] font-extrabold uppercase tracking-[0.14em] text-sp-greenBright border border-sp-green/35 backdrop-blur-sm">
+                  <i data-lucide="sparkles" class="w-3 h-3"></i>
+                  <span>OUR STORY WRAPPED</span>
+                </span>
+                <span id="wrappedYear" class="text-xs font-extrabold text-white/80 tabular-nums">2026</span>
+              </div>
+
+              <div class="flex items-center gap-4 mb-5">
+                <div class="relative h-20 w-20 shrink-0 overflow-hidden rounded-2xl bg-sp-card ring-2 ring-white/20 shadow-lg">
+                  <div class="cover-fallback absolute inset-0 flex items-center justify-center" style="background: linear-gradient(135deg, #1DB954, #121212);">
+                    <i data-lucide="heart" class="w-7 h-7 text-white fill-current"></i>
+                  </div>
+                  <img
+                    id="wrappedCoverImg"
+                    src="assets/images/wrapped-cover.jpg"
+                    alt="Foto kenangan favorit"
+                    class="relative z-10 h-full w-full object-cover"
+                  />
+                </div>
+
+                <div class="min-w-0 flex-1">
+                  <p class="text-xs font-semibold text-white/75">Kita sudah bersama selama</p>
+                  <div class="flex items-baseline gap-2 mt-0.5 flex-wrap">
+                    <span id="daysTogetherCount" class="text-[44px] font-extrabold leading-none tracking-tight text-white tabular-nums">0</span>
+                    <span class="text-base font-bold text-sp-greenBright">hari</span>
+                  </div>
+                  <p id="startDateFormatted" class="mt-1 text-[11px] font-medium text-white/70 truncate">
+                    Sejak 14 Februari 2025
+                  </p>
+                </div>
+              </div>
+
+              <!-- Compact Breakdown Strip -->
+              <div class="grid grid-cols-3 gap-2 rounded-2xl bg-black/40 p-3 backdrop-blur-md border border-white/10">
+                <div class="text-center min-w-0">
+                  <p id="statMonths" class="text-base font-extrabold text-white tabular-nums">0</p>
+                  <p class="text-[10px] font-semibold uppercase tracking-wider text-white/60">Bulan</p>
+                </div>
+                <div class="text-center border-x border-white/10 min-w-0">
+                  <p id="statHours" class="text-base font-extrabold text-white tabular-nums">0</p>
+                  <p class="text-[10px] font-semibold uppercase tracking-wider text-white/60">Jam</p>
+                </div>
+                <div class="text-center min-w-0">
+                  <p id="statLiked" class="text-base font-extrabold text-sp-greenBright tabular-nums">0/4</p>
+                  <p class="text-[10px] font-semibold uppercase tracking-wider text-white/60">Track Disukai</p>
+                </div>
+              </div>
+
+              <p id="wrappedCaption" class="mt-4 text-xs font-medium leading-relaxed text-white/80">
+                Terima kasih sudah jadi bagian paling tenang di setiap hari-hariku. — Dari [NAMA_KAMU] untuk [NAMA_PACAR]
+              </p>
+            </div>
+          </article>
+
+          <!-- Mini Cards: Top Mood & Top Activity -->
+          <div class="grid grid-cols-2 gap-3 mb-5">
+            <article class="rounded-2xl bg-sp-card p-4 border border-white/5 min-w-0">
+              <div class="inline-flex h-9 w-9 items-center justify-center rounded-xl bg-emerald-500/15 text-sp-greenBright mb-3">
+                <i data-lucide="sparkles" class="w-4 h-4"></i>
+              </div>
+              <p class="text-[10px] font-bold uppercase tracking-[0.14em] text-sp-muted">Top Mood</p>
+              <h2 id="topMoodLabel" class="mt-1 text-sm font-extrabold leading-snug text-white break-words">
+                Tenang & Nyaman
+              </h2>
+              <p id="topMoodDetail" class="mt-1 text-[11px] leading-relaxed text-sp-muted break-words">
+                Selalu jadi tempat pulang favoritku
+              </p>
+            </article>
+
+            <article class="rounded-2xl bg-sp-card p-4 border border-white/5 min-w-0">
+              <div class="inline-flex h-9 w-9 items-center justify-center rounded-xl bg-indigo-500/20 text-indigo-300 mb-3">
+                <i data-lucide="clock" class="w-4 h-4"></i>
+              </div>
+              <p class="text-[10px] font-bold uppercase tracking-[0.14em] text-sp-muted">Top Activity</p>
+              <h2 id="topActivityLabel" class="mt-1 text-sm font-extrabold leading-snug text-white break-words">
+                Ngobrol Random Tengah Malam
+              </h2>
+              <p id="topActivityDetail" class="mt-1 text-[11px] leading-relaxed text-sp-muted break-words">
+                Dari topik serius sampai hal receh
+              </p>
+            </article>
+          </div>
+
+          <!-- Kotak Kirim Balasan atau Request Kencan -->
+          <section class="rounded-2xl bg-sp-card p-4 border border-white/5">
+            <div class="flex items-start justify-between gap-2 mb-3">
+              <div class="min-w-0">
+                <h2 class="text-base font-extrabold tracking-tight text-white">
+                  Kirim Balasan atau Request Kencan
+                </h2>
+                <p class="mt-0.5 text-xs text-sp-muted">
+                  Tersimpan di perangkat ini, atau langsung kirim ke WhatsApp.
+                </p>
+              </div>
+              <span class="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-white/5 text-sp-greenBright">
+                <i data-lucide="message-circle" class="w-4 h-4"></i>
+              </span>
+            </div>
+
+            <!-- Quick Reply Chips -->
+            <div class="flex flex-wrap gap-2 mb-3" aria-label="Pilihan cepat balasan">
+              <button type="button" class="quick-chip pressable shrink-0 rounded-full bg-sp-hover px-3 py-1.5 text-[11px] font-semibold text-white/90 border border-white/10" data-text="Makasih banyak yaa, aku seneng banget!">
+                Makasih banyak!
+              </button>
+              <button type="button" class="quick-chip pressable shrink-0 rounded-full bg-sp-hover px-3 py-1.5 text-[11px] font-semibold text-white/90 border border-white/10" data-text="Weekend ini jadi ngopi/matcha bareng ya">
+                Request kopi/matcha
+              </button>
+              <button type="button" class="quick-chip pressable shrink-0 rounded-full bg-sp-hover px-3 py-1.5 text-[11px] font-semibold text-white/90 border border-white/10" data-text="Ayo movie night, aku sudah ada list filmnya!">
+                Ayo movie night
+              </button>
+            </div>
+
+            <form id="replyForm" class="space-y-3" novalidate>
+              <div>
+                <label for="replyInput" class="sr-only">Tulis balasan atau request kencan</label>
+                <textarea
+                  id="replyInput"
+                  rows="3"
+                  maxlength="500"
+                  enterkeyhint="send"
+                  class="w-full resize-none rounded-xl bg-[#121212] p-3 text-base leading-relaxed text-white placeholder:text-sp-subtle border border-white/10 focus:border-sp-green focus:outline-none transition-colors"
+                  placeholder="Tulis balasan, pesan manis, atau request kencan selanjutnya..."
+                ></textarea>
+                <div class="mt-1 flex items-center justify-between text-[11px] text-sp-subtle">
+                  <span>Boleh kirim sebanyak yang kamu mau</span>
+                  <span id="replyCharCount" class="tabular-nums">0/500</span>
+                </div>
+              </div>
+
+              <div class="flex flex-col gap-2.5">
+                <button
+                  type="submit"
+                  class="pressable flex w-full items-center justify-center gap-2 rounded-full bg-sp-green px-4 py-3 text-sm font-extrabold text-black hover-green"
+                >
+                  <i data-lucide="send" class="w-4 h-4"></i>
+                  <span>Simpan Balasan</span>
+                </button>
+
+                <a
+                  id="btnSendWhatsApp"
+                  href="https://wa.me/6281234567890"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="pressable flex w-full items-center justify-center gap-2 rounded-full border border-white/15 bg-transparent px-4 py-2.5 text-sm font-bold text-white hover-surface"
+                >
+                  <i data-lucide="message-circle" class="w-4 h-4 text-sp-greenBright"></i>
+                  <span>Kirim Balasan ke WhatsApp</span>
+                </a>
+              </div>
+            </form>
+
+            <!-- Saved Replies History -->
+            <div id="savedRepliesWrap" class="mt-5 pt-4 border-t border-white/10" hidden>
+              <div class="flex items-center justify-between mb-2.5">
+                <h3 class="text-xs font-bold uppercase tracking-[0.12em] text-sp-muted">
+                  Balasan Tersimpan
+                </h3>
+                <span id="savedRepliesCount" class="text-[11px] font-semibold text-sp-subtle tabular-nums">0</span>
+              </div>
+              <div id="savedRepliesList" class="space-y-2.5 lyrics-selectable">
+                <!-- Rendered by JS -->
+              </div>
+            </div>
+          </section>
+        </div>
+      </section>
+    </main>
+
+    <!-- ===================================== -->
+    <!-- BOTTOM NAVIGATION (FIXED)             -->
+    <!-- ===================================== -->
+    <nav
+      class="bottom-nav fixed bottom-0 left-1/2 -translate-x-1/2 z-40 w-full max-w-md border-t border-white/10 bg-[#121212]/95 backdrop-blur-xl"
+      role="tablist"
+      aria-label="Navigasi utama"
+    >
+      <div class="grid grid-cols-3 h-[64px]">
+        <button
+          id="nav-playing"
+          type="button"
+          role="tab"
+          aria-selected="true"
+          aria-controls="tab-playing"
+          data-tab="playing"
+          class="nav-item pressable is-active flex flex-col items-center justify-center gap-1 text-white"
+        >
+          <i data-lucide="disc-3" class="w-[22px] h-[22px]"></i>
+          <span class="text-[11px] font-bold tracking-wide">Diputar</span>
+        </button>
+
+        <button
+          id="nav-playlist"
+          type="button"
+          role="tab"
+          aria-selected="false"
+          aria-controls="tab-playlist"
+          data-tab="playlist"
+          class="nav-item pressable flex flex-col items-center justify-center gap-1 text-sp-muted"
+        >
+          <i data-lucide="list-music" class="w-[22px] h-[22px]"></i>
+          <span class="text-[11px] font-semibold tracking-wide">Playlist</span>
+        </button>
+
+        <button
+          id="nav-wrapped"
+          type="button"
+          role="tab"
+          aria-selected="false"
+          aria-controls="tab-wrapped"
+          data-tab="wrapped"
+          class="nav-item pressable flex flex-col items-center justify-center gap-1 text-sp-muted"
+        >
+          <i data-lucide="sparkles" class="w-[22px] h-[22px]"></i>
+          <span class="text-[11px] font-semibold tracking-wide">Wrapped</span>
+        </button>
+      </div>
+    </nav>
+
+    <!-- ===================================== -->
+    <!-- FULLSCREEN LYRICS / LETTER SHEET      -->
+    <!-- ===================================== -->
+    <div
+      id="lyricsModal"
+      class="sheet-overlay fixed inset-0 z-50 flex justify-center"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="modalLyricsTitle"
+      aria-hidden="true"
+    >
+      <div id="lyricsModalPanel" class="sheet-panel relative flex h-[100dvh] w-full max-w-md flex-col">
+        <!-- Modal Header -->
+        <div class="flex items-center justify-between gap-3 px-5 pt-[max(1rem,env(safe-area-inset-top))] pb-3 shrink-0 border-b border-white/10">
+          <div class="min-w-0 flex-1">
+            <h2 id="modalLyricsTitle" class="text-base font-extrabold text-white truncate">
+              Ucapan Utama
+            </h2>
+            <p id="modalLyricsSubtitle" class="text-xs font-medium text-white/70 truncate">
+              Dari [NAMA_KAMU] • Untuk [NAMA_PACAR]
+            </p>
+          </div>
+          <button
+            id="btnCloseLyrics"
+            type="button"
+            class="pressable flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-black/30 text-white border border-white/15 hover-surface"
+            aria-label="Tutup mode layar penuh"
+          >
+            <i data-lucide="minimize-2" class="w-4 h-4"></i>
+          </button>
+        </div>
+
+        <!-- Scrollable Fullscreen Lyrics -->
+        <div id="modalLyricsScroll" class="flex-1 overflow-y-auto overscroll-contain px-6 py-7 space-y-5 lyrics-selectable">
+          <!-- Rendered by JS -->
+        </div>
+
+        <!-- Mini Player Bar inside Fullscreen Sheet -->
+        <div class="shrink-0 px-5 pt-3 pb-[max(1.25rem,env(safe-area-inset-bottom))] bg-gradient-to-t from-black/55 to-black/15 border-t border-white/10">
+          <div class="flex items-center gap-3 mb-2">
+            <span id="modalTimeCurrent" class="text-[11px] font-semibold text-white/75 tabular-nums w-9">0:00</span>
+            <input
+              id="modalProgressSlider"
+              type="range"
+              min="0"
+              max="48"
+              step="0.1"
+              value="0"
+              class="sp-slider flex-1"
+              aria-label="Posisi putar lagu di mode surat"
+            />
+            <span id="modalTimeDuration" class="text-[11px] font-semibold text-white/75 tabular-nums w-9 text-right">0:48</span>
+          </div>
+          <div class="flex items-center justify-center gap-7">
+            <button id="modalBtnPrev" type="button" class="pressable flex h-10 w-10 items-center justify-center rounded-full text-white/90 hover-surface" aria-label="Track sebelumnya">
+              <i data-lucide="skip-back" class="w-5 h-5 fill-current"></i>
+            </button>
+            <button id="modalBtnPlayPause" type="button" class="pressable flex h-14 w-14 items-center justify-center rounded-full bg-white text-black shadow-lg" aria-label="Putar atau jeda">
+              <i id="modalPlayPauseIcon" data-lucide="play" class="w-6 h-6 fill-current translate-x-[1px]"></i>
+            </button>
+            <button id="modalBtnNext" type="button" class="pressable flex h-10 w-10 items-center justify-center rounded-full text-white/90 hover-surface" aria-label="Track berikutnya">
+              <i data-lucide="skip-forward" class="w-5 h-5 fill-current"></i>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===================================== -->
+    <!-- EDIT PERSONALISASI MODAL (PROFIL, UCAPAN, FOTO) -->
+    <!-- ===================================== -->
+    <div
+      id="editModal"
+      class="modal-overlay fixed inset-0 z-50 flex items-center justify-center px-4 py-4"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="editModalTitle"
+      aria-hidden="true"
+    >
+      <div id="editModalBackdrop" class="absolute inset-0 bg-black/75 backdrop-blur-sm"></div>
+      <div class="modal-card relative z-10 flex w-full max-w-[410px] max-h-[90dvh] flex-col overflow-hidden rounded-2xl bg-sp-card shadow-[0_24px_60px_rgba(0,0,0,0.75)] ring-1 ring-white/10">
+        <!-- Sticky Header -->
+        <div class="shrink-0 px-5 pt-4 pb-3 border-b border-white/10">
+          <div class="flex items-center justify-between gap-2 mb-3">
+            <div class="min-w-0">
+              <h2 id="editModalTitle" class="text-base font-extrabold text-white">Edit Personalisasi</h2>
+              <p class="text-[11px] text-sp-muted">Ubah nama, teks ucapan, dan foto sampul sendiri</p>
+            </div>
+            <button
+              id="btnCloseEditModal"
+              type="button"
+              class="pressable flex h-9 w-9 shrink-0 items-center justify-center rounded-full text-sp-muted hover-surface"
+              aria-label="Tutup dialog edit"
+            >
+              <i data-lucide="x" class="w-5 h-5"></i>
+            </button>
+          </div>
+
+          <!-- 3-Tab Switcher -->
+          <div class="segmented grid grid-cols-3 gap-1 rounded-xl bg-[#121212] p-1 border border-white/10" role="tablist" aria-label="Bagian yang diedit">
+            <button type="button" role="tab" aria-selected="true" data-edit-tab="profil" class="seg-btn edit-tab-btn pressable is-active rounded-lg px-2 py-2 text-xs font-bold">
+              Profil
+            </button>
+            <button type="button" role="tab" aria-selected="false" data-edit-tab="ucapan" class="seg-btn edit-tab-btn pressable rounded-lg px-2 py-2 text-xs font-bold">
+              Ucapan
+            </button>
+            <button type="button" role="tab" aria-selected="false" data-edit-tab="foto" class="seg-btn edit-tab-btn pressable rounded-lg px-2 py-2 text-xs font-bold">
+              Foto
+            </button>
+          </div>
+        </div>
+
+        <!-- Hidden shared file input for photo uploads -->
+        <input id="photoFileInput" type="file" accept="image/*" class="sr-only" />
+
+        <!-- Scrollable Form Body -->
+        <form id="editProfileForm" class="flex flex-1 flex-col min-h-0">
+          <div class="flex-1 overflow-y-auto overscroll-contain px-5 py-4 space-y-4">
+
+            <!-- Panel 1: PROFIL -->
+            <div id="editPanelProfil" class="edit-panel space-y-3.5">
+              <div>
+                <label for="inputPartnerName" class="block text-xs font-bold text-white/85 mb-1.5">Nama Pacar</label>
+                <input
+                  id="inputPartnerName"
+                  type="text"
+                  maxlength="40"
+                  class="w-full rounded-xl bg-[#121212] px-3.5 py-2.5 text-base text-white border border-white/10 focus:border-sp-green focus:outline-none"
+                  placeholder="Misal: Alya"
+                />
+              </div>
+
+              <div>
+                <label for="inputSenderName" class="block text-xs font-bold text-white/85 mb-1.5">Nama Kamu (Pengirim)</label>
+                <input
+                  id="inputSenderName"
+                  type="text"
+                  maxlength="40"
+                  class="w-full rounded-xl bg-[#121212] px-3.5 py-2.5 text-base text-white border border-white/10 focus:border-sp-green focus:outline-none"
+                  placeholder="Misal: Rafi"
+                />
+              </div>
+
+              <div class="grid grid-cols-2 gap-2.5">
+                <div>
+                  <label for="inputMoment" class="block text-xs font-bold text-white/85 mb-1.5">Momen</label>
+                  <select
+                    id="inputMoment"
+                    class="w-full rounded-xl bg-[#121212] px-3 py-2.5 text-base text-white border border-white/10 focus:border-sp-green focus:outline-none"
+                  >
+                    <option value="Anniversary">Anniversary</option>
+                    <option value="Ulang Tahun">Ulang Tahun</option>
+                    <option value="Ucapan Sayang">Ucapan Sayang</option>
+                  </select>
+                </div>
+
+                <div>
+                  <label for="inputStartDate" class="block text-xs font-bold text-white/85 mb-1.5">Tanggal Jadian</label>
+                  <input
+                    id="inputStartDate"
+                    type="date"
+                    class="w-full rounded-xl bg-[#121212] px-2.5 py-2.5 text-base text-white border border-white/10 focus:border-sp-green focus:outline-none"
+                  />
+                </div>
+              </div>
+
+              <div>
+                <label for="inputWhatsappNumber" class="block text-xs font-bold text-white/85 mb-1.5">Nomor WhatsApp Kamu</label>
+                <input
+                  id="inputWhatsappNumber"
+                  type="tel"
+                  inputmode="numeric"
+                  maxlength="20"
+                  class="w-full rounded-xl bg-[#121212] px-3.5 py-2.5 text-base text-white border border-white/10 focus:border-sp-green focus:outline-none"
+                  placeholder="6281234567890"
+                />
+                <p class="mt-1 text-[10px] text-sp-subtle">Format internasional tanpa "+" atau spasi (untuk tombol kirim balasan WA).</p>
+              </div>
+
+              <div class="pt-3 border-t border-white/10 space-y-3">
+                <div>
+                  <label for="inputPlaylistTitle" class="block text-xs font-bold text-white/85 mb-1.5">Judul Playlist</label>
+                  <input
+                    id="inputPlaylistTitle"
+                    type="text"
+                    maxlength="50"
+                    class="w-full rounded-xl bg-[#121212] px-3.5 py-2.5 text-base text-white border border-white/10 focus:border-sp-green focus:outline-none"
+                    placeholder="Our Story"
+                  />
+                </div>
+
+                <div>
+                  <label for="inputPlaylistDesc" class="block text-xs font-bold text-white/85 mb-1.5">Deskripsi Playlist</label>
+                  <textarea
+                    id="inputPlaylistDesc"
+                    rows="2"
+                    maxlength="220"
+                    class="w-full resize-none rounded-xl bg-[#121212] px-3.5 py-2.5 text-base leading-snug text-white border border-white/10 focus:border-sp-green focus:outline-none"
+                  ></textarea>
+                </div>
+              </div>
+            </div>
+
+            <!-- Panel 2: UCAPAN -->
+            <div id="editPanelUcapan" class="edit-panel space-y-3.5" hidden>
+              <div>
+                <label for="editTrackSelect" class="block text-xs font-bold text-white/85 mb-1.5">Pilih Track Surat</label>
+                <select
+                  id="editTrackSelect"
+                  class="w-full rounded-xl bg-[#121212] px-3 py-2.5 text-base text-white border border-white/10 focus:border-sp-green focus:outline-none"
+                ></select>
+              </div>
+
+              <div>
+                <label for="inputTrackTitle" class="block text-xs font-bold text-white/85 mb-1.5">Judul Track</label>
+                <input
+                  id="inputTrackTitle"
+                  type="text"
+                  maxlength="60"
+                  class="w-full rounded-xl bg-[#121212] px-3.5 py-2.5 text-base text-white border border-white/10 focus:border-sp-green focus:outline-none"
+                />
+              </div>
+
+              <div>
+                <div class="flex items-center justify-between gap-2 mb-1.5">
+                  <label for="inputTrackLyrics" class="text-xs font-bold text-white/85">Isi Ucapan / Lirik</label>
+                  <span class="text-[10px] font-medium text-sp-subtle">1 baris = 1 kalimat</span>
+                </div>
+                <textarea
+                  id="inputTrackLyrics"
+                  rows="7"
+                  class="w-full resize-y rounded-xl bg-[#121212] px-3.5 py-2.5 text-base leading-relaxed text-white border border-white/10 focus:border-sp-green focus:outline-none"
+                  placeholder="Tulis pesan per baris..."
+                ></textarea>
+                <p class="mt-1 text-[10px] leading-relaxed text-sp-subtle">
+                  Tips: boleh pakai <code>{{partnerName}}</code>, <code>{{senderName}}</code>, atau <code>{{moment}}</code> agar nama terisi otomatis.
+                </p>
+              </div>
+
+              <!-- Collapsible Wrapped Texts -->
+              <details class="rounded-xl bg-[#121212] border border-white/10 px-3.5 py-2.5 group">
+                <summary class="cursor-pointer text-xs font-bold text-white/90 list-none flex items-center justify-between gap-2">
+                  <span>Edit Teks Kartu Wrapped</span>
+                  <i data-lucide="chevron-down" class="w-4 h-4 text-sp-muted transition-transform group-open:rotate-180"></i>
+                </summary>
+                <div class="mt-3 pt-3 border-t border-white/10 space-y-3">
+                  <div>
+                    <label for="inputWrappedCaption" class="block text-[11px] font-bold text-white/80 mb-1">Caption Wrapped</label>
+                    <textarea id="inputWrappedCaption" rows="2" maxlength="260" class="w-full resize-none rounded-lg bg-sp-card px-3 py-2 text-base text-white border border-white/10 focus:border-sp-green focus:outline-none"></textarea>
+                  </div>
+                  <div class="grid grid-cols-2 gap-2">
+                    <div>
+                      <label for="inputTopMoodLabel" class="block text-[11px] font-bold text-white/80 mb-1">Top Mood</label>
+                      <input id="inputTopMoodLabel" type="text" maxlength="40" class="w-full rounded-lg bg-sp-card px-3 py-2 text-base text-white border border-white/10 focus:border-sp-green focus:outline-none" />
+                    </div>
+                    <div>
+                      <label for="inputTopActivityLabel" class="block text-[11px] font-bold text-white/80 mb-1">Top Activity</label>
+                      <input id="inputTopActivityLabel" type="text" maxlength="50" class="w-full rounded-lg bg-sp-card px-3 py-2 text-base text-white border border-white/10 focus:border-sp-green focus:outline-none" />
+                    </div>
+                  </div>
+                  <div>
+                    <label for="inputTopMoodDetail" class="block text-[11px] font-bold text-white/80 mb-1">Keterangan Top Mood</label>
+                    <input id="inputTopMoodDetail" type="text" maxlength="80" class="w-full rounded-lg bg-sp-card px-3 py-2 text-base text-white border border-white/10 focus:border-sp-green focus:outline-none" />
+                  </div>
+                  <div>
+                    <label for="inputTopActivityDetail" class="block text-[11px] font-bold text-white/80 mb-1">Keterangan Top Activity</label>
+                    <input id="inputTopActivityDetail" type="text" maxlength="80" class="w-full rounded-lg bg-sp-card px-3 py-2 text-base text-white border border-white/10 focus:border-sp-green focus:outline-none" />
+                  </div>
+                </div>
+              </details>
+
+              <!-- Collapsible Vouchers -->
+              <details class="rounded-xl bg-[#121212] border border-white/10 px-3.5 py-2.5 group">
+                <summary class="cursor-pointer text-xs font-bold text-white/90 list-none flex items-center justify-between gap-2">
+                  <span>Edit 3 Voucher Kencan</span>
+                  <i data-lucide="chevron-down" class="w-4 h-4 text-sp-muted transition-transform group-open:rotate-180"></i>
+                </summary>
+                <div id="editVoucherFields" class="mt-3 pt-3 border-t border-white/10 space-y-3">
+                  <!-- Rendered by JS -->
+                </div>
+              </details>
+            </div>
+
+            <!-- Panel 3: FOTO -->
+            <div id="editPanelFoto" class="edit-panel space-y-3" hidden>
+              <p class="rounded-xl bg-amber-500/10 border border-amber-400/20 px-3 py-2.5 text-[11px] leading-relaxed text-amber-100/90">
+                <strong class="font-bold text-amber-200">Info:</strong> foto upload otomatis dikompres &amp; tersimpan di browser perangkat ini saja. Agar ikut tampil saat dikirim ke pacar, gunakan tombol <strong>Link</strong> (URL foto publik) atau timpa file di <code>assets/images/</code>.
+              </p>
+              <div id="photoEditorList" class="space-y-2.5">
+                <!-- Rendered by JS -->
+              </div>
+            </div>
+          </div>
+
+          <!-- Sticky Footer -->
+          <div class="shrink-0 flex items-center gap-2.5 px-5 py-3.5 border-t border-white/10 bg-sp-card">
+            <button
+              id="btnResetProfile"
+              type="button"
+              class="pressable rounded-full border border-white/15 px-4 py-2.5 text-xs font-bold text-sp-muted hover-surface shrink-0"
+            >
+              Reset Semua
+            </button>
+            <button
+              type="submit"
+              class="pressable flex-1 rounded-full bg-sp-green px-4 py-2.5 text-sm font-extrabold text-black hover-green"
+            >
+              Simpan Perubahan
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- ===================================== -->
+    <!-- ATUR MUSIK LATAR MODAL                -->
+    <!-- ===================================== -->
+    <div
+      id="musicModal"
+      class="modal-overlay fixed inset-0 z-50 flex items-center justify-center px-5"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="musicModalTitle"
+      aria-hidden="true"
+    >
+      <div id="musicModalBackdrop" class="absolute inset-0 bg-black/75 backdrop-blur-sm"></div>
+      <div class="modal-card relative z-10 w-full max-w-[390px] max-h-[88dvh] overflow-y-auto overscroll-contain rounded-2xl bg-sp-card p-5 shadow-[0_24px_60px_rgba(0,0,0,0.75)] ring-1 ring-white/10">
+        <div class="flex items-center justify-between gap-2 mb-4">
+          <div class="min-w-0">
+            <h2 id="musicModalTitle" class="text-base font-extrabold text-white">Atur Musik Latar</h2>
+            <p class="text-[11px] text-sp-muted">Upload lagu sendiri atau tempel link audio langsung</p>
+          </div>
+          <button
+            id="btnCloseMusicModal"
+            type="button"
+            class="pressable flex h-9 w-9 shrink-0 items-center justify-center rounded-full text-sp-muted hover-surface"
+            aria-label="Tutup pengaturan musik"
+          >
+            <i data-lucide="x" class="w-5 h-5"></i>
+          </button>
+        </div>
+
+        <!-- Scope Toggle: 1 lagu global vs per track -->
+        <div class="mb-3.5">
+          <div class="segmented grid grid-cols-2 gap-1 rounded-xl bg-[#121212] p-1 border border-white/10" role="group" aria-label="Cakupan musik latar">
+            <button
+              id="musicScopeGlobal"
+              type="button"
+              class="seg-btn pressable is-active rounded-lg px-2.5 py-2 text-xs font-bold"
+              data-scope="global"
+            >
+              Semua Track
+            </button>
+            <button
+              id="musicScopeTrack"
+              type="button"
+              class="seg-btn pressable rounded-lg px-2.5 py-2 text-xs font-bold"
+              data-scope="track"
+            >
+              Per Track
+            </button>
+          </div>
+
+          <div id="musicTrackSelectWrap" class="mt-2.5" hidden>
+            <label for="musicTrackSelect" class="block text-[11px] font-bold text-white/80 mb-1">Pilih Track</label>
+            <select
+              id="musicTrackSelect"
+              class="w-full rounded-xl bg-[#121212] px-3 py-2.5 text-base text-white border border-white/10 focus:border-sp-green focus:outline-none"
+            ></select>
+          </div>
+        </div>
+
+        <!-- Active Audio Status -->
+        <div class="mb-4 rounded-xl bg-[#121212] p-3 border border-white/10">
+          <div class="flex items-start justify-between gap-2.5">
+            <div class="min-w-0 flex-1">
+              <div class="flex items-center gap-1.5">
+                <span id="musicStatusBadge" class="inline-flex items-center rounded-full bg-white/10 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-sp-greenBright">
+                  Lo-fi Synth
+                </span>
+                <span id="musicStatusMeta" class="text-[10px] font-medium text-sp-subtle truncate"></span>
+              </div>
+              <p id="musicStatusName" class="mt-1 text-xs font-bold text-white truncate">
+                Musik bawaan aktif (tanpa file)
+              </p>
+            </div>
+            <button
+              id="btnClearMusic"
+              type="button"
+              class="pressable shrink-0 rounded-full border border-white/15 px-3 py-1 text-[11px] font-bold text-sp-muted hover-surface"
+              hidden
+            >
+              Hapus
+            </button>
+          </div>
+
+          <button
+            id="btnCopyMusicShareLink"
+            type="button"
+            class="pressable mt-2.5 flex w-full items-center justify-center gap-1.5 rounded-full bg-white/10 px-3 py-1.5 text-[11px] font-bold text-sp-greenBright hover-surface"
+            hidden
+          >
+            <i data-lucide="link-2" class="w-3.5 h-3.5"></i>
+            <span>Salin Link Berbagi dengan Musik Ini</span>
+          </button>
+        </div>
+
+        <!-- Option 1: Upload File Audio -->
+        <div class="mb-4">
+          <p class="text-[11px] font-bold uppercase tracking-[0.12em] text-sp-muted mb-2">
+            1. Upload dari HP / Laptop
+          </p>
+          <input
+            id="musicFileInput"
+            type="file"
+            accept="audio/*,.mp3,.m4a,.wav,.ogg,.aac"
+            class="sr-only"
+          />
+          <button
+            id="btnTriggerMusicUpload"
+            type="button"
+            class="upload-dropzone pressable flex w-full flex-col items-center justify-center gap-1.5 rounded-xl px-4 py-4 text-center"
+          >
+            <div class="flex h-10 w-10 items-center justify-center rounded-full bg-sp-green/15 text-sp-greenBright">
+              <i data-lucide="upload" class="w-5 h-5"></i>
+            </div>
+            <span class="text-xs font-extrabold text-white">Pilih File Audio</span>
+            <span class="text-[11px] text-sp-muted">.mp3, .m4a, .wav, .ogg (disarankan &lt; 15 MB)</span>
+          </button>
+        </div>
+
+        <!-- Option 2: Paste Direct Audio URL -->
+        <form id="musicUrlForm" class="mb-4" novalidate>
+          <label for="musicUrlInput" class="block text-[11px] font-bold uppercase tracking-[0.12em] text-sp-muted mb-2">
+            2. Atau Tempel Link Audio (.mp3)
+          </label>
+          <div class="flex flex-col gap-2">
+            <input
+              id="musicUrlInput"
+              type="url"
+              inputmode="url"
+              autocapitalize="none"
+              autocorrect="off"
+              class="w-full rounded-xl bg-[#121212] px-3.5 py-2.5 text-base text-white placeholder:text-sp-subtle border border-white/10 focus:border-sp-green focus:outline-none"
+              placeholder="https://contoh.com/lagu-kita.mp3"
+            />
+            <button
+              type="submit"
+              class="pressable flex w-full items-center justify-center gap-1.5 rounded-full bg-sp-green px-4 py-2.5 text-xs font-extrabold text-black hover-green"
+            >
+              <i data-lucide="check" class="w-3.5 h-3.5"></i>
+              <span>Pakai Link Audio</span>
+            </button>
+          </div>
+        </form>
+
+        <!-- Volume Control -->
+        <div class="mb-4 pt-3 border-t border-white/10">
+          <div class="flex items-center justify-between text-xs font-bold mb-2">
+            <span class="text-white/85">Volume Musik</span>
+            <span id="musicVolumeValue" class="text-sp-greenBright tabular-nums">75%</span>
+          </div>
+          <input
+            id="musicVolumeSlider"
+            type="range"
+            min="0"
+            max="100"
+            step="1"
+            value="75"
+            class="sp-slider w-full"
+            aria-label="Volume musik latar"
+          />
+        </div>
+
+        <!-- Clear Buyer Note -->
+        <p class="rounded-xl bg-amber-500/10 border border-amber-400/20 px-3 py-2.5 text-[11px] leading-relaxed text-amber-100/90">
+          <strong class="font-bold text-amber-200">Info penting:</strong> file upload tersimpan di browser perangkat ini saja (cocok untuk preview). Agar musik ikut terdengar saat link dibuka di HP pacar, gunakan <strong>link URL audio langsung</strong> (lalu klik <em>Salin Link Berbagi</em>) atau simpan file di folder <code>assets/audio/</code>.
+        </p>
+      </div>
+    </div>
+
+    <!-- ===================================== -->
+    <!-- TOAST NOTIFICATION                    -->
+    <!-- ===================================== -->
+    <div
+      id="toast"
+      class="toast fixed left-1/2 bottom-[calc(78px+env(safe-area-inset-bottom,0px))] z-[60] flex max-w-[calc(100%-2.5rem)] w-max items-center gap-3 rounded-full bg-[#242424] px-4 py-2.5 text-xs font-bold text-white shadow-[0_12px_32px_rgba(0,0,0,0.65)] border border-white/15"
+      role="status"
+      aria-live="polite"
+      aria-hidden="true"
+    >
+      <span id="toastMessage" class="truncate">Tersimpan</span>
+      <button
+        id="toastUndoBtn"
+        type="button"
+        class="pressable shrink-0 text-sp-greenBright font-extrabold uppercase tracking-wider text-[11px]"
+        hidden
+      >
+        Urungkan
+      </button>
+    </div>
+
+    <!-- Hidden Audio Element (dipakai jika CONFIG.enableLocalAudio = true) -->
+    <audio id="localAudio" preload="metadata"></audio>
+  </div>
+
+  <!-- Lucide Icons (pinned stable UMD build) -->
+  <script src="https://unpkg.com/lucide@0.469.0/dist/umd/lucide.min.js"></script>
+
+  <!-- canvas-confetti -->
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
+
+  <!-- App Logic & CONFIG -->
+  <script src="js/app.js"></script>
+</body>
+</html>
