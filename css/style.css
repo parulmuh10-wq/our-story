@@ -1,0 +1,623 @@
+/* ==========================================================
+   Spotify-Themed Greeting App — Custom Styles
+   Palette: #121212 (bg), #181818 (card), #242424 (hover),
+            #1DB954 / #1ED760 (green), #FFFFFF, #B3B3B3
+   ========================================================== */
+
+:root {
+  --sp-bg: #121212;
+  --sp-card: #181818;
+  --sp-hover: #242424;
+  --sp-green: #1db954;
+  --sp-green-bright: #1ed760;
+  --sp-text: #ffffff;
+  --sp-muted: #b3b3b3;
+
+  /* Dynamic per-track variables */
+  --ambient-from: #1f4e3d;
+  --ambient-mid: #162922;
+  --lyrics-bg: #1b5e43;
+  --track-accent: #1db954;
+  --progress-pct: 0%;
+
+  /* Motion tokens */
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
+}
+
+/* Base Mobile-Native Floor */
+[hidden] {
+  display: none !important;
+}
+
+html {
+  background-color: #080808;
+  -webkit-tap-highlight-color: transparent;
+  -webkit-text-size-adjust: 100%;
+  overscroll-behavior: none;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255, 255, 255, 0.22) transparent;
+}
+
+html::-webkit-scrollbar {
+  width: 6px;
+}
+
+html::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+html::-webkit-scrollbar-thumb {
+  background-color: rgba(255, 255, 255, 0.2);
+  border-radius: 999px;
+}
+
+body {
+  margin: 0;
+  min-height: 100dvh;
+  background: radial-gradient(circle at 50% 0%, #1a241f 0%, #080808 55%);
+  color: var(--sp-text);
+  overflow-x: hidden;
+  overscroll-behavior: none;
+}
+
+/* Prevent horizontal overflow inside app shell */
+.app-shell {
+  min-height: 100dvh;
+  overflow-x: clip;
+  border-inline: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+/* Keep bottom navigation from overlapping scrollable content */
+.main-scroll-pad {
+  padding-bottom: calc(64px + 2.25rem + env(safe-area-inset-bottom, 0px));
+}
+
+.bottom-nav {
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+/* Dynamic ambient background with smooth cross-track transition */
+.ambient-bg {
+  background-color: var(--ambient-from);
+  background-image:
+    radial-gradient(ellipse 95% 58% at 50% 0%, rgba(255, 255, 255, 0.14) 0%, transparent 62%),
+    linear-gradient(180deg, rgba(18, 18, 18, 0.08) 0%, rgba(18, 18, 18, 0.68) 54%, #121212 84%);
+  opacity: 0.96;
+  transition: background-color 650ms ease;
+}
+
+.ambient-bg::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, transparent 0%, rgba(18, 18, 18, 0.45) 58%, #121212 88%);
+  pointer-events: none;
+}
+
+/* Controls: no accidental text selection, instant touch response */
+button,
+a,
+[role="button"],
+[role="tab"],
+.quick-chip {
+  touch-action: manipulation;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+}
+
+.lyrics-selectable {
+  user-select: text;
+  -webkit-user-select: text;
+}
+
+/* Visible accessible focus ring */
+:is(button, a, input, textarea, select):focus-visible {
+  outline: 2px solid var(--sp-green-bright);
+  outline-offset: 2px;
+}
+
+/* Consistent press feedback */
+.pressable {
+  transition: transform 140ms var(--ease-out), background-color 160ms ease, color 160ms ease, border-color 160ms ease;
+}
+
+.pressable:active {
+  transform: scale(0.95);
+}
+
+/* Gate hover effects to devices with true hover */
+@media (hover: hover) and (pointer: fine) {
+  .hover-surface:hover {
+    background-color: rgba(255, 255, 255, 0.12);
+    color: #ffffff;
+  }
+
+  .hover-green:hover {
+    background-color: var(--sp-green-bright);
+  }
+
+  .track-row:hover {
+    background-color: var(--sp-hover);
+  }
+
+  .quick-chip:hover {
+    background-color: #2f2f2f;
+    border-color: rgba(255, 255, 255, 0.2);
+  }
+
+  .sp-slider:hover::-webkit-slider-thumb {
+    opacity: 1;
+    transform: scale(1);
+  }
+
+  .sp-slider:hover::-moz-range-thumb {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* Tab panel reveal */
+.tab-panel {
+  animation: tabEnter 260ms var(--ease-out);
+}
+
+@keyframes tabEnter {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Album cover gentle breathing scale when playing */
+.cover-frame {
+  transform: scale(0.96);
+  transition: transform 420ms var(--ease-out), box-shadow 420ms var(--ease-out);
+}
+
+.cover-frame.is-playing {
+  transform: scale(1);
+  box-shadow: 0 28px 64px rgba(0, 0, 0, 0.68);
+}
+
+.cover-fallback {
+  background: linear-gradient(145deg, var(--ambient-from), #121212);
+}
+
+/* Equalizer animation bars */
+.eq-bars {
+  display: inline-flex;
+  align-items: flex-end;
+  gap: 2.5px;
+  height: 12px;
+}
+
+.eq-bar {
+  width: 2.5px;
+  height: 100%;
+  border-radius: 999px;
+  background-color: var(--sp-green-bright);
+  transform-origin: bottom center;
+  transform: scaleY(0.28);
+  transition: transform 220ms var(--ease-out);
+}
+
+.is-playing .eq-bar {
+  animation: eqPulse 920ms ease-in-out infinite alternate;
+}
+
+.is-playing .eq-bar:nth-child(1) {
+  animation-duration: 740ms;
+  animation-delay: -120ms;
+}
+
+.is-playing .eq-bar:nth-child(2) {
+  animation-duration: 580ms;
+  animation-delay: -320ms;
+}
+
+.is-playing .eq-bar:nth-child(3) {
+  animation-duration: 820ms;
+  animation-delay: -40ms;
+}
+
+.is-playing .eq-bar:nth-child(4) {
+  animation-duration: 640ms;
+  animation-delay: -260ms;
+}
+
+@keyframes eqPulse {
+  0% {
+    transform: scaleY(0.25);
+  }
+  50% {
+    transform: scaleY(0.95);
+  }
+  100% {
+    transform: scaleY(0.42);
+  }
+}
+
+/* Smaller equalizer for active playlist row */
+.eq-bars--sm {
+  height: 13px;
+  gap: 2px;
+}
+
+.eq-bars--sm .eq-bar {
+  width: 2px;
+}
+
+/* Heart Like Button */
+.like-btn.is-liked {
+  color: var(--sp-green);
+}
+
+.like-btn.is-liked .like-icon {
+  fill: var(--sp-green);
+  stroke: var(--sp-green);
+}
+
+.like-btn.pop {
+  animation: heartPop 360ms var(--ease-out);
+}
+
+@keyframes heartPop {
+  0% {
+    transform: scale(0.9);
+  }
+  45% {
+    transform: scale(1.22);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+/* Shuffle & Repeat active indicator */
+.control-btn .active-dot {
+  position: absolute;
+  bottom: 4px;
+  left: 50%;
+  width: 4px;
+  height: 4px;
+  border-radius: 999px;
+  background-color: var(--sp-green-bright);
+  transform: translateX(-50%) scale(0.6);
+  opacity: 0;
+  transition: opacity 180ms ease, transform 180ms var(--ease-out);
+}
+
+.control-btn.is-active {
+  color: var(--sp-green-bright);
+}
+
+.control-btn.is-active .active-dot {
+  opacity: 1;
+  transform: translateX(-50%) scale(1);
+}
+
+/* Play button crisp green glow on playlist */
+.pl-play-btn {
+  transition: transform 160ms var(--ease-out), background-color 160ms ease;
+}
+
+.pl-play-btn:active {
+  transform: scale(0.94);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .pl-play-btn:hover {
+    background-color: var(--sp-green-bright);
+    transform: scale(1.04);
+  }
+}
+
+/* Custom Spotify Audio Progress Slider */
+.sp-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 4px;
+  border-radius: 999px;
+  background: linear-gradient(
+    to right,
+    #ffffff 0%,
+    #ffffff var(--progress-pct, 0%),
+    rgba(255, 255, 255, 0.24) var(--progress-pct, 0%),
+    rgba(255, 255, 255, 0.24) 100%
+  );
+  cursor: pointer;
+  outline: none;
+  touch-action: none;
+}
+
+.sp-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 14px;
+  height: 14px;
+  border-radius: 999px;
+  background: #ffffff;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.45);
+  transition: transform 140ms var(--ease-out), background-color 140ms ease;
+}
+
+.sp-slider::-moz-range-thumb {
+  width: 14px;
+  height: 14px;
+  border: none;
+  border-radius: 999px;
+  background: #ffffff;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.45);
+  transition: transform 140ms var(--ease-out), background-color 140ms ease;
+}
+
+.sp-slider:active::-webkit-slider-thumb {
+  transform: scale(1.22);
+  background: var(--sp-green-bright);
+}
+
+.sp-slider:active::-moz-range-thumb {
+  transform: scale(1.22);
+  background: var(--sp-green-bright);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .sp-slider:hover {
+    background: linear-gradient(
+      to right,
+      var(--sp-green-bright) 0%,
+      var(--sp-green-bright) var(--progress-pct, 0%),
+      rgba(255, 255, 255, 0.28) var(--progress-pct, 0%),
+      rgba(255, 255, 255, 0.28) 100%
+    );
+  }
+}
+
+/* Lyrics / Letter Card */
+.lyrics-card {
+  background-color: var(--lyrics-bg);
+  background-image: linear-gradient(165deg, rgba(255, 255, 255, 0.09) 0%, rgba(0, 0, 0, 0.28) 100%);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  transition: background-color 520ms ease;
+}
+
+.lyric-line {
+  display: block;
+  width: 100%;
+  text-align: left;
+  font-weight: 700;
+  line-height: 1.42;
+  color: rgba(255, 255, 255, 0.52);
+  border-radius: 10px;
+  padding: 6px 8px;
+  margin-inline: -8px;
+  transform-origin: left center;
+  transition: color 260ms ease, background-color 180ms ease, transform 260ms var(--ease-out), opacity 260ms ease;
+}
+
+.lyric-line.is-past {
+  color: rgba(255, 255, 255, 0.68);
+}
+
+.lyric-line.is-active {
+  color: #ffffff;
+  background-color: rgba(0, 0, 0, 0.18);
+  transform: translateX(3px);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .lyric-line:hover {
+    color: #ffffff;
+    background-color: rgba(255, 255, 255, 0.08);
+  }
+}
+
+.lyric-line--modal {
+  font-size: 21px;
+  line-height: 1.4;
+  padding: 8px 12px;
+  margin-inline: -12px;
+}
+
+/* Track rows */
+.track-row {
+  background-color: transparent;
+  transition: background-color 160ms ease, transform 120ms var(--ease-out);
+}
+
+.track-row.is-current {
+  background-color: rgba(255, 255, 255, 0.07);
+}
+
+.track-row:active {
+  background-color: var(--sp-hover);
+  transform: scale(0.985);
+}
+
+/* Voucher card perforated ticket accent */
+.voucher-card {
+  position: relative;
+  background-color: var(--sp-card);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  transition: border-color 220ms ease, background-color 220ms ease;
+}
+
+.voucher-card.is-claimed {
+  border-color: rgba(29, 185, 84, 0.45);
+  background: linear-gradient(145deg, rgba(29, 185, 84, 0.12) 0%, #181818 65%);
+}
+
+/* Wrapped Hero Card */
+.wrapped-hero {
+  background: linear-gradient(148deg, #103b25 0%, #14221b 45%, #181818 100%);
+}
+
+.wrapped-orb {
+  position: absolute;
+  border-radius: 999px;
+  pointer-events: none;
+  filter: blur(42px);
+}
+
+.wrapped-orb-1 {
+  width: 210px;
+  height: 210px;
+  top: -70px;
+  right: -60px;
+  background: rgba(30, 215, 96, 0.34);
+}
+
+.wrapped-orb-2 {
+  width: 170px;
+  height: 170px;
+  bottom: -65px;
+  left: -45px;
+  background: rgba(99, 102, 241, 0.25);
+}
+
+/* Horizontal quick-chip strip without ugly scrollbar */
+.chip-scroll {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+  touch-action: pan-x;
+}
+
+.chip-scroll::-webkit-scrollbar {
+  display: none;
+}
+
+/* Bottom nav active state */
+.nav-item.is-active {
+  color: #ffffff;
+}
+
+.nav-item.is-active svg {
+  color: var(--sp-green-bright);
+}
+
+/* Fullscreen Lyrics Sheet (Slide-up Drawer) */
+.sheet-overlay {
+  pointer-events: none;
+  visibility: hidden;
+  transition: visibility 0ms linear 320ms;
+}
+
+.sheet-overlay.is-open {
+  pointer-events: auto;
+  visibility: visible;
+  transition: visibility 0ms linear 0ms;
+}
+
+.sheet-panel {
+  background-color: var(--lyrics-bg);
+  background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.06) 0%, rgba(10, 12, 11, 0.86) 100%);
+  transform: translateY(100%);
+  opacity: 0.92;
+  transition: transform 360ms var(--ease-drawer), opacity 280ms ease, background-color 480ms ease;
+}
+
+.sheet-overlay.is-open .sheet-panel {
+  transform: translateY(0);
+  opacity: 1;
+}
+
+/* Centered Modal (Edit Nama) */
+.modal-overlay {
+  pointer-events: none;
+  visibility: hidden;
+  opacity: 0;
+  transition: opacity 200ms var(--ease-out), visibility 0ms linear 200ms;
+}
+
+.modal-overlay.is-open {
+  pointer-events: auto;
+  visibility: visible;
+  opacity: 1;
+  transition: opacity 220ms var(--ease-out), visibility 0ms linear 0ms;
+}
+
+.modal-card {
+  transform: scale(0.95);
+  transition: transform 220ms var(--ease-out);
+}
+
+.modal-overlay.is-open .modal-card {
+  transform: scale(1);
+}
+
+/* Toast Notification */
+.toast {
+  pointer-events: none;
+  opacity: 0;
+  transform: translate(-50%, 14px) scale(0.96);
+  transition: opacity 220ms var(--ease-out), transform 260ms var(--ease-out);
+}
+
+.toast.is-visible {
+  pointer-events: auto;
+  opacity: 1;
+  transform: translate(-50%, 0) scale(1);
+}
+
+/* Native dark styling for date input icon */
+input[type="date"]::-webkit-calendar-picker-indicator {
+  filter: invert(0.85);
+  cursor: pointer;
+}
+
+/* Custom Music Modal: segmented toggle & upload zone */
+.seg-btn {
+  color: var(--sp-muted);
+  background-color: transparent;
+}
+
+.seg-btn.is-active {
+  background-color: #242424;
+  color: #ffffff;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.35);
+}
+
+.upload-dropzone {
+  background-color: rgba(255, 255, 255, 0.03);
+  border: 1.5px dashed rgba(255, 255, 255, 0.22);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .upload-dropzone:hover {
+    border-color: rgba(29, 185, 84, 0.7);
+    background-color: rgba(29, 185, 84, 0.08);
+  }
+}
+
+.upload-dropzone:active {
+  border-color: var(--sp-green);
+  background-color: rgba(29, 185, 84, 0.12);
+}
+
+/* Respect Reduced Motion */
+@media (prefers-reduced-motion: reduce) {
+  .tab-panel,
+  .like-btn.pop,
+  .is-playing .eq-bar {
+    animation: none !important;
+  }
+
+  .cover-frame,
+  .sheet-panel,
+  .modal-card,
+  .toast,
+  .lyric-line,
+  .pressable {
+    transition-duration: 0.01ms !important;
+  }
+
+  .is-playing .eq-bar {
+    transform: scaleY(0.7);
+  }
+}
